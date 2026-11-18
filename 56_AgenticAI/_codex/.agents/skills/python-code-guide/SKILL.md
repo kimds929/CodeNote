@@ -3,7 +3,7 @@ name: python-code-guide
 description: Python File 작성/수정/리팩토링(refactoring)시에 반드시 아래 내용을 준수하여 코드를 작성한다.
 ---
 
-# manual:python-code-guide
+# skill:python-code-guide
 ## 0. 파일 구조
 Python File은 가독성을 위해 아래의 구조를 따른다.
 

@@ -13,7 +13,7 @@ warnings.filterwarnings("ignore", category=UserWarning, module="seaborn")
 import scipy as sp
 from scipy.stats import norm, f_oneway
 
-from IPython.core.display import display, HTML
+from IPython.display import display, HTML
 
 import copy
 import pyperclip
@@ -3524,7 +3524,6 @@ from io import StringIO,  BytesIO
 
 
 from IPython.display import clear_output
-from IPython.core.display import display, HTML
 # display(HTML(df._repr_html_()))
 
 
@@ -4124,14 +4123,31 @@ def group_plots(data, x=None, group=None, xlabel=None, group_labels=None,
             xlabel = 'value'
     else:
         if group is None:
-            data_list = [np.array(data[x]).ravel()]
-            df_statistics = data[[x]].describe().T[['count','mean','std']]
+            d = data[x].dropna().to_numpy()
+            data_list = [d]
+            df_statistics = pd.DataFrame([{
+                'count': len(d),
+                'mean': np.mean(d) if len(d) else np.nan,
+                'std': np.std(d, ddof=1) if len(d) > 1 else np.nan
+            }], index=[1])
             indices = [1]
         else:
-            data_group = data.groupby(group)[x]
-            df_statistics = data_group.describe()[['count','mean','std']].sort_index()
-            data_list = [data_group.get_group(name).to_numpy() for name in df_statistics.index]
-            indices = range(1,len(df_statistics.index)+1)
+            grouped = data[[group, x]].dropna(subset=[x]).groupby(group)[x]
+
+            group_names = []
+            data_list = []
+
+            for name, grp in grouped:
+                if len(grp) > 0:
+                    group_names.append(name)
+                    data_list.append(grp.to_numpy())
+
+            df_statistics = pd.DataFrame({
+                'count': [len(d) for d in data_list],
+                'mean': [np.mean(d) if len(d) else np.nan for d in data_list],
+                'std': [np.std(d, ddof=1) if len(d) > 1 else np.nan for d in data_list]
+            }, index=group_names)
+            indices = list(range(1, len(group_names) + 1))
         if xlabel is None:
             xlabel = x
     
@@ -4139,6 +4155,8 @@ def group_plots(data, x=None, group=None, xlabel=None, group_labels=None,
     if group_labels is None:
             group_labels = [f'group {idx}' for idx in df_statistics.index]
             group_indices = [str(i) for i in df_statistics.index]
+    else:
+        group_indices = group_labels
 
     df_statistics['count'] = df_statistics['count'].astype(int)
     df_statistics.index = group_labels
@@ -4173,9 +4191,7 @@ def group_plots(data, x=None, group=None, xlabel=None, group_labels=None,
     # (figure) ---------------------------------------------------------------------------------------------
     if return_plot is True:
         fig = plt.figure(figsize=figsize)
-    else:
-        plt.figure(figsize=figsize)
-    
+
     if title is not None:
         plt.title(title)
 

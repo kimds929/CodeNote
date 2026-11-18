@@ -1,0 +1,4 @@
+interface:
+  display_name: "Think Clarifier"
+  short_description: "Clarify ambiguous requests into planning-ready briefs while reducing user-facing clarification burden"
+  default_prompt: "Use $think-clarifier to clarify requirements, ask startup decisions for task importance and route when needed, infer low-risk gaps when safe, keep critical blockers user-facing, and produce a structured brief before implementation."

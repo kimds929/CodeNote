@@ -1,0 +1,24 @@
+{
+  "reading_question": "",
+  "repository_revision": "",
+  "route": "",
+  "findings": [
+    {
+      "file": "",
+      "code_unit": null,
+      "lines": "",
+      "cell": null,
+      "role": "",
+      "evidence": "",
+      "claim_type": "",
+      "confidence": ""
+    }
+  ],
+  "call_flow": [],
+  "tests": [],
+  "risks": [],
+  "unknowns": [],
+  "sanitized_context": [],
+  "next_reading_actions": [],
+  "overall_confidence": ""
+}

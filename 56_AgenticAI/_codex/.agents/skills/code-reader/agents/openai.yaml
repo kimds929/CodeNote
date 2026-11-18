@@ -1,0 +1,7 @@
+interface:
+  display_name: "Code Reader"
+  short_description: "Read code in any language with minimal verified context"
+  default_prompt: "Use $code-reader whenever reading code in any language, and report only the relevant verified context."
+
+policy:
+  allow_implicit_invocation: true

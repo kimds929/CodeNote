@@ -1,0 +1,4 @@
+interface:
+  display_name: "Think Expander"
+  short_description: "Expand vague requests into stronger prompts while reducing user-facing decision burden through route-aware triage and guarded auto-confirm"
+  default_prompt: "Use $think-expander to preserve the user's core intent, ask startup decisions for task importance, route, and sub-agent when needed, classify internal questions into strategic, tactical, auto-confirmed, or internal-review buckets, reduce only user-facing decision count, keep strategic choices user-owned, reinforce the prompt with adopted ideas, and end with Decision Status plus three Open Question follow-ups."
