@@ -99,9 +99,7 @@ class Beta:
     def __repr__(self):
         return f"Beta(a={self.a}, b={self.b})"
 
-    # ----------------------------
-    # sampling / density
-    # ----------------------------
+    # sampling / density ---------------------------------------------------------------
     # rvs : 난수 샘플 생성
     def rvs(self, a=None, b=None, loc=0, scale=1, size=1, random_state=None):
         a, b = self.init_params(a, b)
@@ -116,9 +114,7 @@ class Beta:
         a, b = self.init_params(a, b)
         return self.beta.logpdf(x, a=a, b=b, loc=loc, scale=scale)
 
-    # ----------------------------
-    # CDF / SF / inverse
-    # ----------------------------
+    # CDF / SF / inverse ---------------------------------------------------------------
     # cdf : 누적확률 값 [x : P(X≤x)]
     def cdf(self, x, a=None, b=None, loc=0, scale=1):
         a, b = self.init_params(a, b)
@@ -147,9 +143,7 @@ class Beta:
         a, b = self.init_params(a, b)
         return self.beta.isf(q, a=a, b=b, loc=loc, scale=scale)
 
-    # ----------------------------
-    # moments / stats
-    # ----------------------------
+    # moments / stats ---------------------------------------------------------------
     def moment(self, order, a=None, b=None, loc=0, scale=1):
         a, b = self.init_params(a, b)
         return self.beta.moment(order, a=a, b=b, loc=loc, scale=scale)
@@ -169,9 +163,7 @@ class Beta:
         return self.beta.expect(func, args=(a, b), loc=loc, scale=scale,
                                 lb=lb, ub=ub, conditional=conditional, **kwds)
 
-    # ----------------------------
-    # point estimates
-    # ----------------------------
+    # point estimates ---------------------------------------------------------------
     def median(self, a=None, b=None, loc=0, scale=1):
         a, b = self.init_params(a, b)
         return self.beta.median(a=a, b=b, loc=loc, scale=scale)
@@ -192,11 +184,9 @@ class Beta:
         a, b = self.init_params(a, b)
         return self.beta.interval(confidence, a=a, b=b, loc=loc, scale=scale)
 
-    # ----------------------------
     # fit : 주어진 데이터에 가장 잘 맞는 bet분포 paameter(alpha, beta를 추정)
     #       ㄴ 대부분 loc, scale을 고정한다(이렇게 해야 진짜 alpha와 beta추정가능) 
     #          >> alpha, beta_param, _, _ = beta.fit(data, floc=0, fscale=1)
-    # ----------------------------
     def fit(self, data, update=False, **kwargs):
         """
         SciPy beta.fit(data)는 (a, b, loc, scale)를 반환.
@@ -314,7 +304,7 @@ def process_plot(n_fac_in_process, pathes=[], label=[], abnormal=[], beta_dist=N
     # beta_dist[x_index][y_index] = Beta(a,b)
     # y_index=0은 표시하지 않음
     if beta_dist is not None:
-        # 네가 제시한 방식에 맞춰서 "미리 mean/lcb/ucb를 리스트로 계산"해둠
+        # 미리 mean/lcb/ucb를 리스트로 계산
         mean_list = [[float(y.mean()) for y in x] for x in beta_dist]
         lcb_list  = [[float(y.interval(conf)[0]) for y in x] for x in beta_dist]
         ucb_list  = [[float(y.interval(conf)[1]) for y in x] for x in beta_dist]
@@ -613,7 +603,7 @@ def gradient_lineplot(x, y, color=['steelblue', 'steelblue'], alpha=1.0, linewid
         ax = plt.gca()
     ax.add_collection(lc)
     
-    ax.autoscale()  # 또는 ax.autoscale_view()
+    ax.autoscale()
     return lc
 
 # x = np.linspace(0,20,500)

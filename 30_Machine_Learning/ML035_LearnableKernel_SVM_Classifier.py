@@ -758,8 +758,8 @@ class ConvKernelModel(nn.Module):
             """
              . X: (..., Seq, Feature) > 2D
              . padding_value: 패딩 값 (예: -1)
-             . pad_all_features: True  -> feature 중 하나라도 padding_value면 패딩으로 간주 (네 기존 로직)
-                                False -> feature 전부가 padding_value일 때만 패딩으로 간주 (보통 패딩 벡터용)
+             . pad_all_features: True  -> feature 중 하나라도 padding_value면 패딩으로 간주
+                                False -> feature 전부가 padding_value일 때만 패딩으로 간주
             """
             seq_dim = -2      # (..., Seq, Feature)에서 Seq 축
             feature_dim = -1     # Feature 축
